@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+}
+
+/* Custom border gradients from original design */
+.border-gradient {
+  border-image: linear-gradient(135deg, #DAA520, #FFD700, #B8860B) 1;
+}
+
+.border-gradient-left {
+  border-left: 4px solid;
+  border-image: linear-gradient(to bottom, #DAA520, #FFD700, #B8860B) 1;
+}
+
+/* Keyframe Animations for Hero Section */
+@keyframes heroBgEntrance {
+  0% {
+    opacity: 0.88;
+    transform: scale(1.025);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroWordReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(115%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroBadgeFade {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gentle Floating Animations for Middle Card & Badges */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes floatBadge1 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-1.5deg);
+  }
+}
+
+@keyframes floatBadge2 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(6px) rotate(1.5deg);
+  }
+}
+
+@keyframes svgLineDraw {
+  0% {
+    stroke-dashoffset: 400;
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.6;
+  }
+}
+
+@keyframes cardFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-hero-bg {
+  animation: heroBgEntrance 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-hero-badge {
+  animation: heroBadgeFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.animate-hero-word {
+  display: inline-block;
+  opacity: 0;
+  animation: heroWordReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+.animate-hero-desc {
+  animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.75s forwards;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.animate-hero-cta {
+  animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.95s forwards;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.animate-hero-trust {
+  animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 1.15s forwards;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Floating Middle Elements */
+.animate-float-card {
+  animation: cardFadeIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.75s forwards,
+             floatGentle 5s ease-in-out 1.7s infinite;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.animate-float-badge-1 {
+  animation: cardFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.95s forwards,
+             floatBadge1 4.5s ease-in-out 1.8s infinite;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.animate-float-badge-2 {
+  animation: cardFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.15s forwards,
+             floatBadge2 4.8s ease-in-out 2s infinite;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.animate-svg-line {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: svgLineDraw 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+  will-change: stroke-dashoffset, opacity;
+}
+
+/* Continuous Marquee Carousel Animations */
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-reverse {
+  animation: marqueeReverse 35s linear infinite;
+  will-change: transform;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+  }
+  .animate-hero-bg,
+  .animate-hero-badge,
+  .animate-hero-word,
+  .animate-hero-desc,
+  .animate-hero-cta,
+  .animate-hero-trust,
+  .animate-float-card,
+  .animate-float-badge-1,
+  .animate-float-badge-2,
+  .animate-svg-line,
+  .animate-marquee,
+  .animate-marquee-reverse {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+}
