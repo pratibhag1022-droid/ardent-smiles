@@ -33,7 +33,6 @@ const faqs = [
 ];
 
 export default function FAQs() {
-  // First item open by default (index 0), only one item open at a time
   const [openIdx, setOpenIdx] = useState(0);
 
   const toggleFAQ = (idx) => {
@@ -43,71 +42,69 @@ export default function FAQs() {
   return (
     <section
       id="faqs"
-      className="scroll-mt-24 relative z-10 overflow-hidden bg-gradient-to-b from-[#071D3D] via-[#0B2A56] to-[#071D3D] py-16 sm:py-20 lg:py-24 text-white"
+      className="scroll-mt-24 relative z-10 overflow-hidden bg-[#0D2B3D] py-10 sm:py-12 lg:py-14 text-white"
     >
-      {/* Background Subtle Ambience & Radial Glows */}
+      {/* Background Subtle Ambience */}
       <div className="absolute inset-0 z-0 pointer-events-none select-none">
-        <div className="absolute -top-40 -left-40 w-96 h-96 bg-[#1e73e8]/10 rounded-full blur-3xl" />
-        <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-[#F5C542]/10 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-7xl h-full bg-[radial-gradient(ellipse_at_center,rgba(11,42,86,0.45)_0%,transparent_75%)]" />
+        <div className="absolute -top-32 -left-32 w-80 h-80 bg-[#1e73e8]/10 rounded-full blur-3xl" />
+        <div className="absolute -bottom-32 -right-32 w-80 h-80 bg-[#F5C542]/10 rounded-full blur-3xl" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-start">
           
           {/* ========================================================== */}
-          {/* LEFT COLUMN: Sticky Header & Frosted Help Card (35% width)  */}
+          {/* LEFT COLUMN: Sticky Header & Compact Help Card (35% width)  */}
           {/* ========================================================== */}
-          <div className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-28 self-start space-y-6 sm:space-y-8">
-            <div className="space-y-4">
+          <div className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-24 self-start space-y-4 sm:space-y-5">
+            <div className="space-y-2.5">
               {/* Subtle Gold Eyebrow Tag */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5C542]/10 border border-[#F5C542]/30 text-[#F5C542] text-xs font-semibold tracking-wider uppercase select-none shadow-sm shadow-[#F5C542]/5">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5C542]/10 border border-[#F5C542]/30 text-[#F5C542] text-[11px] font-semibold tracking-wider uppercase select-none shadow-sm">
                 <Sparkles className="w-3.5 h-3.5 text-[#F5C542]" />
                 <span>PATIENT SUPPORT</span>
               </div>
 
               {/* Clean Left-Aligned Editorial Serif Heading */}
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-white leading-[1.18] tracking-tight">
+              <h2 className="font-serif text-2xl sm:text-3xl lg:text-[34px] font-bold text-white leading-tight tracking-tight">
                 Got Questions?{' '}
                 <span className="block text-white">
                   We&apos;ve Got{' '}
                   <span className="text-[#F5C542] relative inline-block">
                     Answers!
-                    <span className="absolute bottom-1 left-0 w-full h-[2px] bg-[#F5C542]/40 rounded-full" />
+                    <span className="absolute bottom-0.5 left-0 w-full h-[2px] bg-[#F5C542]/40 rounded-full" />
                   </span>
                 </span>
               </h2>
 
               {/* Subtext */}
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-md">
-                Your concerns, answered with clarity and care.
+              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-sm">
+                Your concerns, answered with clarity and clinical care.
               </p>
             </div>
 
             {/* Compact Frosted-Glass "Still have questions?" Card */}
-            <div className="bg-white/[0.04] backdrop-blur-md rounded-2xl border border-white/10 p-5 sm:p-6 shadow-xl relative overflow-hidden">
-              {/* Subtle top gold accent glow line */}
+            <div className="bg-white/[0.04] backdrop-blur-md rounded-2xl border border-white/10 p-4 sm:p-4.5 shadow-xl relative overflow-hidden">
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#F5C542]/40 to-transparent" />
 
-              <div className="flex items-start gap-3.5 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-[#F5C542]/15 border border-[#F5C542]/30 flex items-center justify-center shrink-0 text-[#F5C542]">
-                  <MessageCircleQuestion className="w-5 h-5" />
+              <div className="flex items-start gap-3 mb-3">
+                <div className="w-9 h-9 rounded-xl bg-[#F5C542]/15 border border-[#F5C542]/30 flex items-center justify-center shrink-0 text-[#F5C542]">
+                  <MessageCircleQuestion className="w-4.5 h-4.5" />
                 </div>
                 <div>
-                  <h3 className="text-white font-semibold text-base sm:text-lg leading-snug">
+                  <h3 className="text-white font-semibold text-sm sm:text-base leading-snug">
                     Still have questions?
                   </h3>
-                  <p className="text-slate-300 text-xs sm:text-sm mt-1 leading-relaxed">
+                  <p className="text-slate-300 text-xs mt-0.5 leading-relaxed">
                     Can&apos;t find what you&apos;re looking for? Speak directly with our clinical experts.
                   </p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 pt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 pt-1">
                 {/* Direct Call Button */}
                 <a
                   href="tel:+918097592505"
-                  className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/15 transition-all duration-200 active:scale-[0.98] select-none"
+                  className="flex items-center justify-center gap-2 py-2 px-3.5 rounded-xl text-xs font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/15 transition-all duration-200 active:scale-[0.98] select-none"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#F5C542]" />
                   <span>Call +91 80975 92505</span>
@@ -116,7 +113,7 @@ export default function FAQs() {
                 {/* Direct Book Appointment Button */}
                 <Link
                   href="#contact"
-                  className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-[#071D3D] bg-[#F5C542] hover:bg-[#fad369] shadow-lg shadow-[#F5C542]/20 transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98] select-none"
+                  className="flex items-center justify-center gap-2 py-2 px-3.5 rounded-xl text-xs font-bold text-[#071D3D] bg-[#F5C542] hover:bg-[#fad369] shadow-md shadow-[#F5C542]/20 transition-all duration-200 transform hover:scale-[1.01] active:scale-[0.98] select-none"
                 >
                   <Calendar className="w-3.5 h-3.5 text-[#071D3D]" />
                   <span>Book Appointment</span>
@@ -126,9 +123,9 @@ export default function FAQs() {
           </div>
 
           {/* ========================================================== */}
-          {/* RIGHT COLUMN: 6 Refined Dark-Glass Accordion Cards (65%)    */}
+          {/* RIGHT COLUMN: 6 Precise Dark-Glass Accordion Cards (65%)   */}
           {/* ========================================================== */}
-          <div className="lg:col-span-7 xl:col-span-8 space-y-3.5 sm:space-y-4">
+          <div className="lg:col-span-7 xl:col-span-8 space-y-2.5 sm:space-y-3">
             {faqs.map((faq, idx) => {
               const isOpen = openIdx === idx;
               const indexNumber = String(idx + 1).padStart(2, '0');
@@ -136,9 +133,9 @@ export default function FAQs() {
               return (
                 <div
                   key={idx}
-                  className={`rounded-2xl transition-all duration-300 backdrop-blur-md overflow-hidden ${
+                  className={`rounded-xl transition-all duration-200 backdrop-blur-md overflow-hidden ${
                     isOpen
-                      ? 'bg-white/[0.08] border border-[#F5C542]/60 ring-1 ring-[#F5C542]/30 shadow-[0_8px_30px_rgba(245,197,66,0.08)]'
+                      ? 'bg-white/[0.08] border border-[#F5C542]/60 ring-1 ring-[#F5C542]/30 shadow-[0_6px_24px_rgba(245,197,66,0.06)]'
                       : 'bg-white/[0.04] hover:bg-white/[0.06] border border-white/10'
                   }`}
                 >
@@ -146,12 +143,12 @@ export default function FAQs() {
                   <button
                     onClick={() => toggleFAQ(idx)}
                     aria-expanded={isOpen}
-                    className="w-full p-4 sm:p-5 lg:p-6 text-left flex items-center justify-between gap-3 sm:gap-4 cursor-pointer focus:outline-none select-none group"
+                    className="w-full p-3.5 sm:p-4 text-left flex items-center justify-between gap-3 cursor-pointer focus:outline-none select-none group"
                   >
-                    <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                      {/* Subtle 01–06 Gold Index Number */}
+                    <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                      {/* Subtle Index Number */}
                       <span
-                        className={`font-mono text-xs sm:text-sm font-bold shrink-0 transition-colors duration-200 ${
+                        className={`font-mono text-xs sm:text-[13px] font-bold shrink-0 transition-colors duration-200 ${
                           isOpen
                             ? 'text-[#F5C542]'
                             : 'text-[#F5C542]/70 group-hover:text-[#F5C542]'
@@ -160,12 +157,11 @@ export default function FAQs() {
                         {indexNumber}
                       </span>
 
-                      {/* Small Vertical Divider */}
-                      <span className="w-px h-4 bg-white/10 shrink-0 hidden sm:inline-block" />
+                      <span className="w-px h-3.5 bg-white/10 shrink-0 hidden sm:inline-block" />
 
                       {/* Question Text */}
                       <span
-                        className={`text-sm sm:text-base lg:text-lg font-semibold leading-snug transition-colors duration-200 ${
+                        className={`text-sm sm:text-[15px] font-semibold leading-snug transition-colors duration-200 ${
                           isOpen
                             ? 'text-white'
                             : 'text-slate-100 group-hover:text-[#F5C542]'
@@ -177,13 +173,13 @@ export default function FAQs() {
 
                     {/* Smooth Rotating + Icon */}
                     <div
-                      className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shrink-0 border transition-all duration-300 ${
+                      className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shrink-0 border transition-all duration-200 ${
                         isOpen
                           ? 'bg-[#F5C542] text-[#071D3D] border-[#F5C542] rotate-45 shadow-sm shadow-[#F5C542]/30'
                           : 'bg-white/5 text-slate-300 border-white/10 group-hover:border-[#F5C542]/40 group-hover:text-[#F5C542] rotate-0'
                       }`}
                     >
-                      <Plus className="w-4 h-4 sm:w-4.5 sm:h-4.5 stroke-[2.5]" />
+                      <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
                     </div>
                   </button>
 
@@ -198,12 +194,12 @@ export default function FAQs() {
                           opacity: 1,
                           transition: {
                             height: {
-                              duration: 0.35,
+                              duration: 0.28,
                               ease: [0.04, 0.62, 0.23, 0.98],
                             },
                             opacity: {
-                              duration: 0.25,
-                              delay: 0.08,
+                              duration: 0.2,
+                              delay: 0.05,
                             },
                           },
                         }}
@@ -212,18 +208,18 @@ export default function FAQs() {
                           opacity: 0,
                           transition: {
                             height: {
-                              duration: 0.28,
+                              duration: 0.22,
                               ease: [0.04, 0.62, 0.23, 0.98],
                             },
                             opacity: {
-                              duration: 0.18,
+                              duration: 0.15,
                             },
                           },
                         }}
                         className="overflow-hidden"
                       >
-                        <div className="px-4 pb-4 sm:px-5 sm:pb-5 lg:px-6 lg:pb-6 pt-0 border-t border-white/5">
-                          <div className="sm:pl-10 pt-3 text-slate-300 text-xs sm:text-sm lg:text-[15px] leading-relaxed">
+                        <div className="px-3.5 pb-3.5 sm:px-4 sm:pb-4 pt-0 border-t border-white/5">
+                          <div className="sm:pl-8 pt-2.5 text-slate-300 text-xs sm:text-[13.5px] leading-relaxed">
                             {faq.a}
                           </div>
                         </div>
