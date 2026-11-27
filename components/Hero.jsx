@@ -13,7 +13,7 @@ const serviceIndicators = [
         <path d="M7 2h10c.5 0 1 .5 1 1v2c0 2-2 3-6 3s-6-1-6-3V3c0-.5.5-1 1-1z" />
       </svg>
     ),
-    top: '18%',
+    top: '14%',
     right: '-10%',
     delay: 0,
   },
@@ -25,7 +25,7 @@ const serviceIndicators = [
         <path d="M12 6v9" />
       </svg>
     ),
-    top: '38%',
+    top: '34%',
     right: '-16%',
     delay: 0.5,
   },
@@ -38,7 +38,7 @@ const serviceIndicators = [
         <path d="M9 12h6M3 12H1M23 12h-2" />
       </svg>
     ),
-    top: '58%',
+    top: '54%',
     right: '-16%',
     delay: 1.0,
   },
@@ -50,7 +50,7 @@ const serviceIndicators = [
         <path d="M6 10v2M10 11v2M14 11v2M18 10v2" />
       </svg>
     ),
-    top: '78%',
+    top: '74%',
     right: '-10%',
     delay: 1.5,
   },
@@ -224,14 +224,14 @@ export default function Hero() {
           {/* ========================================================== */}
           {/* RIGHT COLUMN: 3D Tooth Structure & Floating Service Labels  */}
           {/* ========================================================== */}
-          <div className="hidden lg:flex lg:col-span-5 xl:col-span-6 relative items-center justify-end min-h-[500px] pt-8">
+          <div className="hidden lg:flex lg:col-span-5 xl:col-span-6 relative items-center justify-end min-h-[480px]">
             {/* The 3D tooth building, platform, ribbons, and floor rings are grounded in the scene.
                 Here we add the 4 interactive floating service labels along the curved arc line! */}
-            <div className="relative w-full h-[500px] max-w-[500px]">
+            <div className="relative w-full h-[480px] max-w-[500px]">
               {/* Thin Connecting Curved Line */}
-              <svg className="absolute inset-0 w-full h-full pointer-events-none select-none" viewBox="0 0 450 500" fill="none">
+              <svg className="absolute inset-0 w-full h-full pointer-events-none select-none" viewBox="0 0 450 480" fill="none">
                 <path
-                  d="M 330 90 C 410 170, 410 370, 330 440"
+                  d="M 330 75 C 410 155, 410 335, 330 415"
                   stroke="rgba(245, 166, 35, 0.45)"
                   strokeWidth="2"
                   strokeDasharray="4 4"
