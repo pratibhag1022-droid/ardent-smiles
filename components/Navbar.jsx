@@ -1,10 +1,12 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Menu, X, Calendar } from 'lucide-react';
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -15,6 +17,8 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const isSolid = isScrolled || pathname !== '/';
 
   const navLinks = [
     { name: 'Home', href: '/#hero', isActive: true },
@@ -30,7 +34,7 @@ export default function Navbar() {
     <>
       <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-          isScrolled
+          isSolid
             ? 'bg-[#03132b]/95 backdrop-blur-md shadow-lg py-2.5 sm:py-3 border-b border-white/10'
             : 'bg-transparent py-4 sm:py-5'
         }`}
