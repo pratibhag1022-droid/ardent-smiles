@@ -76,22 +76,14 @@ export default function Contact({ standalone = false }) {
   return (
     <section
       id="contact"
-      className={`scroll-mt-20 relative overflow-hidden text-slate-800 ${
+      className={`scroll-mt-20 relative overflow-hidden bg-[#0c283e] text-slate-800 ${
         standalone ? 'pt-28 pb-10 sm:pt-32 sm:pb-12' : 'py-10 sm:py-12'
       }`}
     >
       {/* ============================================================ */}
-      {/* BACKGROUND GRAPHIC ASSET (Dental Blue Wave Background)        */}
+      {/* BACKGROUND: Pure Deep Navy (#0c283e) matching user swatch    */}
       {/* ============================================================ */}
-      <div className="absolute inset-0 z-0 pointer-events-none select-none">
-        <img
-          src="/images/dental-blue-wave-bg.jpg"
-          alt="Dental Clinic Care Background"
-          className="w-full h-full object-cover object-center pointer-events-none select-none"
-        />
-        {/* Subtle responsive darkening overlay for high contrast & readability of top header */}
-        <div className="absolute inset-0 bg-[#072552]/35 sm:bg-[#072552]/25 pointer-events-none" />
-      </div>
+      <div className="absolute inset-0 z-0 pointer-events-none select-none bg-[#0c283e]" />
 
       <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6">
         

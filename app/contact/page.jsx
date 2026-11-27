@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-slate-50">
+    <main className="min-h-screen bg-[#0c283e]">
       <Navbar />
       <Contact standalone={true} />
       <Footer />
