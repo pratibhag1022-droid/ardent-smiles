@@ -15,7 +15,7 @@ const serviceIndicators = [
       </svg>
     ),
     top: '10%',
-    right: '-6%',
+    right: '-3%',
     delay: 0,
   },
   {
@@ -27,7 +27,7 @@ const serviceIndicators = [
       </svg>
     ),
     top: '33%',
-    right: '-12%',
+    right: '-9%',
     delay: 0.5,
   },
   {
@@ -40,7 +40,7 @@ const serviceIndicators = [
       </svg>
     ),
     top: '57%',
-    right: '-12%',
+    right: '-9%',
     delay: 1.0,
   },
   {
@@ -52,7 +52,7 @@ const serviceIndicators = [
       </svg>
     ),
     top: '80%',
-    right: '-6%',
+    right: '-3%',
     delay: 1.5,
   },
 ];
@@ -61,32 +61,32 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative w-full min-h-[92vh] lg:min-h-screen pt-24 pb-14 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20 flex items-center overflow-x-hidden overflow-y-hidden bg-[#073B78]"
+      className="relative w-full min-h-[85vh] lg:min-h-[88vh] pt-20 pb-8 sm:pt-22 sm:pb-10 lg:pt-24 lg:pb-12 flex items-center overflow-x-hidden overflow-y-hidden bg-[#073B78]"
     >
       {/* ============================================================ */}
       {/* CRISP CSS GRADIENT BACKGROUND (No stretched images, zero blur) */}
       {/* ============================================================ */}
       <div className="absolute inset-0 z-0 pointer-events-none select-none bg-[radial-gradient(ellipse_at_70%_50%,#0A4FA3_0%,#083E82_45%,#073B78_75%,#041B3B_100%)]">
         {/* Clean radial glow placed directly behind the 3D tooth, scaled proportionally */}
-        <div className="absolute top-1/2 right-[5%] lg:right-[8%] -translate-y-1/2 w-[650px] lg:w-[780px] xl:w-[850px] h-[650px] lg:h-[780px] xl:h-[850px] rounded-full bg-[radial-gradient(circle,rgba(30,115,232,0.24)_0%,rgba(10,79,163,0.12)_45%,transparent_70%)] pointer-events-none" />
+        <div className="absolute top-1/2 right-[5%] lg:right-[8%] -translate-y-1/2 w-[700px] lg:w-[850px] xl:w-[950px] h-[700px] lg:h-[850px] xl:h-[950px] rounded-full bg-[radial-gradient(circle,rgba(30,115,232,0.25)_0%,rgba(10,79,163,0.12)_45%,transparent_70%)] pointer-events-none" />
         
         {/* Subtle high-definition geometric grid lines (zero blur, clean 1px stroke) */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:48px_48px] pointer-events-none opacity-40" />
       </div>
 
-      {/* Main Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 py-4 sm:py-6 lg:py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
+      {/* Main Container - Compact vertical padding to eliminate empty space */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 py-1 sm:py-2">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-center w-full">
           
           {/* ========================================================== */}
-          {/* LEFT CONTENT COLUMN (approx. 50% width on desktop)         */}
+          {/* LEFT CONTENT COLUMN (compact vertical rhythm, moved upward)*/}
           {/* ========================================================== */}
-          <div className="lg:col-span-7 xl:col-span-6 flex flex-col items-start text-left space-y-4 sm:space-y-5">
+          <div className="lg:col-span-6 xl:col-span-5 flex flex-col items-start text-left space-y-3.5 sm:space-y-4">
             {/* 1. Location & Timing Badge */}
             <motion.div
-              initial={{ opacity: 0, y: -12 }}
+              initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.4 }}
               className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white text-[#07213d] shadow-lg shadow-black/25 text-xs sm:text-[13px] font-semibold select-none border border-white/20"
             >
               <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#1e73e8] fill-[#1e73e8]" />
@@ -97,10 +97,10 @@ export default function Hero() {
 
             {/* 2. Main Headline in Elegant Serif Display Typography */}
             <motion.h1
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="font-serif font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[46px] xl:text-[52px] text-white leading-[1.14] tracking-tight"
+              transition={{ duration: 0.5, delay: 0.08 }}
+              className="font-serif font-bold text-3xl sm:text-4xl lg:text-[44px] xl:text-[50px] text-white leading-[1.12] tracking-tight"
             >
               <span className="block drop-shadow-md">
                 Crafting Smiles with
@@ -121,20 +121,20 @@ export default function Hero() {
 
             {/* 3. Supporting Description */}
             <motion.p
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-slate-100 text-sm sm:text-base md:text-lg max-w-lg font-normal leading-relaxed drop-shadow-md"
+              transition={{ duration: 0.5, delay: 0.15 }}
+              className="text-slate-100 text-sm sm:text-base lg:text-[17px] max-w-lg font-normal leading-relaxed drop-shadow-md"
             >
               Accessible, expert care for a healthier, brighter smile — because you deserve the best.
             </motion.p>
 
             {/* 4. Single CTA Button: Talk to a Dentist → */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.25 }}
-              className="pt-1"
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="pt-0.5"
             >
               <Link
                 href="#contact"
@@ -145,12 +145,12 @@ export default function Hero() {
               </Link>
             </motion.div>
 
-            {/* 5. Mobile & Tablet Standalone 3D Tooth Visual (Scaled ~20-25%) */}
-            <div className="w-full lg:hidden py-4 flex flex-col items-center">
+            {/* 5. Mobile & Tablet Standalone 3D Tooth Visual */}
+            <div className="w-full lg:hidden py-3 flex flex-col items-center">
               <motion.div
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-                className="relative w-full max-w-[330px] sm:max-w-[380px] flex items-center justify-center"
+                className="relative w-full max-w-[340px] sm:max-w-[400px] flex items-center justify-center"
               >
                 <Image
                   src="/images/hero-tooth-3d-mobile.png"
@@ -160,7 +160,7 @@ export default function Hero() {
                   priority={true}
                   quality={100}
                   unoptimized={true}
-                  className="w-full h-auto max-h-[340px] sm:max-h-[390px] object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]"
+                  className="w-full h-auto max-h-[360px] sm:max-h-[420px] object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]"
                 />
               </motion.div>
 
@@ -184,10 +184,10 @@ export default function Hero() {
 
             {/* 6. Horizontal White Rounded Statistics Card */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.35 }}
-              className="pt-2 sm:pt-3 w-full"
+              transition={{ duration: 0.5, delay: 0.28 }}
+              className="pt-1 sm:pt-2 w-full"
             >
               <div className="w-full max-w-md lg:max-w-lg bg-white rounded-2xl shadow-2xl p-3 sm:p-4 text-[#07213d] border border-white/40 select-none">
                 <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 gap-y-3 sm:gap-y-0">
@@ -226,11 +226,11 @@ export default function Hero() {
           </div>
 
           {/* ========================================================== */}
-          {/* RIGHT COLUMN: 20–25% Enlarged Razor-Sharp 3D Tooth Visual  */}
+          {/* RIGHT COLUMN: 30–35% Enlarged Prominent 3D Tooth Visual    */}
           {/* ========================================================== */}
-          <div className="hidden lg:flex lg:col-span-5 xl:col-span-6 relative items-center justify-center min-h-[580px] xl:min-h-[640px]">
-            {/* The 3D tooth building scaled ~20-25% to a balanced medium-large prominent size */}
-            <div className="relative w-full max-w-[620px] xl:max-w-[680px] flex items-center justify-center">
+          <div className="hidden lg:flex lg:col-span-6 xl:col-span-7 relative items-center justify-center min-h-[580px] xl:min-h-[660px]">
+            {/* The 3D tooth building scaled 30-35% larger for prominent visual focal presence */}
+            <div className="relative w-full max-w-[720px] xl:max-w-[780px] 2xl:max-w-[820px] flex items-center justify-center">
               
               {/* Foreground Razor-Sharp 3D Tooth */}
               <motion.div
@@ -246,16 +246,16 @@ export default function Hero() {
                   priority={true}
                   quality={100}
                   unoptimized={true}
-                  className="w-full h-auto max-h-[550px] xl:max-h-[610px] object-contain drop-shadow-[0_28px_60px_rgba(2,12,30,0.75)]"
+                  className="w-full h-auto max-h-[620px] xl:max-h-[680px] 2xl:max-h-[720px] object-contain drop-shadow-[0_28px_60px_rgba(2,12,30,0.75)]"
                 />
               </motion.div>
 
-              {/* Connecting Curved Dashed Gold Line (scaled to match enlarged tooth) */}
-              <svg className="absolute inset-0 w-full h-full pointer-events-none select-none z-15" viewBox="0 0 640 600" fill="none">
+              {/* Connecting Curved Dashed Gold Line (scaled for 30-35% enlarged tooth) */}
+              <svg className="absolute inset-0 w-full h-full pointer-events-none select-none z-15" viewBox="0 0 760 680" fill="none">
                 <path
-                  d="M 470 65 C 585 170, 585 430, 470 535"
+                  d="M 570 70 C 700 190, 700 490, 570 610"
                   stroke="rgba(245, 166, 35, 0.65)"
-                  strokeWidth="2"
+                  strokeWidth="2.2"
                   strokeDasharray="4 4"
                 />
               </svg>
