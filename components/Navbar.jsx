@@ -22,7 +22,7 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'Home', href: '/#hero', isActive: true },
-    { name: 'Dental', href: '/#services' },
+    { name: 'Dentist', href: '/#dentist' },
     { name: 'Gallery', href: '/#gallery' },
     { name: 'Testimonials', href: '/#testimonials' },
     { name: 'FAQs', href: '/#faqs' },
