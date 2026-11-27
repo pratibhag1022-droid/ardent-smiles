@@ -9,9 +9,9 @@ export const metadata = {
 
 export default function BlogsPage() {
   return (
-    <main className="min-h-screen bg-white pt-20">
+    <main className="min-h-screen bg-white">
       <Navbar />
-      <div className="py-12 bg-[#154367] text-white text-center">
+      <div className="pt-28 pb-12 bg-[#073B78] text-white text-center">
         <h1 className="text-3xl md:text-5xl font-bold uppercase tracking-wider mb-3">
           <span className="bg-gradient-to-r from-[#DAA520] via-[#FFD700] to-[#B8860B] bg-clip-text text-transparent">
             Dental Insights & Clinical Guides
