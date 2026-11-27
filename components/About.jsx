@@ -30,39 +30,43 @@ export default function About() {
   return (
     <section
       id="about"
-      className="scroll-mt-24 relative py-16 lg:py-20 overflow-hidden bg-white text-slate-800 flex items-center"
+      className="scroll-mt-24 relative py-16 lg:py-20 overflow-hidden bg-[#0d1c3b] text-white flex items-center"
     >
-      {/* Background Graphic Asset (Crisp White top with Luxury Gold Wave at bottom) */}
+      {/* Dental Clinic Smile Background */}
       <div className="absolute inset-0 z-0 pointer-events-none select-none">
         <img
-          src="/images/gold-wave-bg.jpg"
-          alt="Ardent Smiles Luxury Gold Wave Background"
-          className="w-full h-full object-cover object-bottom pointer-events-none select-none"
+          src="/images/about-contact-dental-bg.jpg"
+          alt="Ardent Smiles Dental Care Background"
+          className="w-full h-full object-cover object-center pointer-events-none select-none"
         />
+        {/* Responsive directional overlay: deepens contrast on the left for text while keeping the dental tooth logo bright on the right */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#04162e]/85 via-[#04162e]/45 to-transparent pointer-events-none hidden lg:block" />
+        {/* Mobile / Tablet overlay for crisp readability when stacked */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#04162e]/80 via-[#04162e]/75 to-[#04162e]/90 lg:hidden pointer-events-none" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
         {/* Left Column: Clinic Description */}
         <div className="lg:w-1/2 order-1 lg:order-0">
         <div className="flex items-center gap-3 mb-4">
-          <div className="grow border-t-2 border-[#dfb03e]/50" />
+          <div className="grow border-t-2 border-[#dfb03e]/40" />
           <WordReveal
             text="Your Family Dental Clinic in Nerul, Navi Mumbai"
             as="h3"
-            className="text-[#073B78] md:text-3xl text-2xl font-bold uppercase text-center tracking-wide drop-shadow-xs"
+            className="text-white md:text-3xl text-2xl font-bold uppercase text-center tracking-wide drop-shadow-md"
             delay={100}
             staggerDelay={45}
           />
-          <div className="grow border-t-2 border-[#dfb03e]/50" />
+          <div className="grow border-t-2 border-[#dfb03e]/40" />
         </div>
 
         {/* Staggered Sentence and Block Scroll Reveals */}
-        <div className="mt-6 space-y-4 text-slate-700 font-normal text-justify text-base leading-relaxed drop-shadow-xs">
+        <div className="mt-6 space-y-4 text-slate-100 font-normal text-justify text-base leading-relaxed drop-shadow-sm">
           <ScrollReveal delay={150} direction="up" distance={20}>
             <p>
               Ardent Smiles is a premier dental clinic in Nerul, Navi Mumbai, dedicated to delivering
               high-quality oral care in a friendly and relaxing environment. Under the leadership of{' '}
-              <strong className="text-[#073B78] font-bold underline decoration-[#dfb03e] decoration-2">
+              <strong className="text-[#dfb03e] font-extrabold underline decoration-[#dfb03e]/50">
                 Dr. Vivek Jaiswar
               </strong>
               , an experienced Oral &amp; Maxillofacial Surgeon, we offer a wide range of dental
@@ -101,7 +105,7 @@ export default function About() {
         {/* Right Column: Photo Slider with Gold Border & Controls */}
         <div className="lg:w-1/2 flex justify-center items-center order-0 lg:order-1 mb-8 lg:mb-0">
           <ScrollReveal delay={200} direction="up" distance={28} className="relative">
-            <div className="group relative w-80 h-[420px] md:h-[500px] md:w-[380px] border-4 border-[#dfb03e] ring-4 ring-[#dfb03e]/20 shadow-[0_15px_50px_rgba(0,0,0,0.18)] rounded-2xl overflow-hidden bg-white">
+            <div className="group relative w-80 h-[420px] md:h-[500px] md:w-[380px] border-4 border-[#dfb03e] ring-4 ring-[#dfb03e]/20 shadow-[0_15px_50px_rgba(0,0,0,0.45)] rounded-2xl overflow-hidden bg-black/20">
               <img
                 key={currentIndex}
                 src={images[currentIndex]}
@@ -110,22 +114,22 @@ export default function About() {
               />
 
               {/* Subtle Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
 
               {/* Navigation Controls in Dark Navy & Gold */}
               <button
                 onClick={prevSlide}
                 aria-label="Previous clinic image"
-                className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 bg-[#073B78]/90 hover:bg-[#0a4fa3] text-white border border-[#dfb03e]/50 rounded-full transition-all duration-300 focus:outline-none shadow-lg cursor-pointer"
+                className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 bg-[#091a32]/90 hover:bg-[#122e58] text-[#dfb03e] border border-[#dfb03e]/40 rounded-full transition-all duration-300 focus:outline-none shadow-lg cursor-pointer"
               >
-                <ChevronLeft className="w-5 h-5 text-[#dfb03e]" />
+                <ChevronLeft className="w-5 h-5" />
               </button>
               <button
                 onClick={nextSlide}
                 aria-label="Next clinic image"
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 bg-[#073B78]/90 hover:bg-[#0a4fa3] text-white border border-[#dfb03e]/50 rounded-full transition-all duration-300 focus:outline-none shadow-lg cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 bg-[#091a32]/90 hover:bg-[#122e58] text-[#dfb03e] border border-[#dfb03e]/40 rounded-full transition-all duration-300 focus:outline-none shadow-lg cursor-pointer"
               >
-                <ChevronRight className="w-5 h-5 text-[#dfb03e]" />
+                <ChevronRight className="w-5 h-5" />
               </button>
 
               {/* Indicator Dots in Gold and White */}
@@ -135,7 +139,7 @@ export default function About() {
                     key={i}
                     onClick={() => setCurrentIndex(i)}
                     className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      currentIndex === i ? 'w-6 bg-[#dfb03e]' : 'w-2 bg-white/80 hover:bg-white'
+                      currentIndex === i ? 'w-6 bg-[#dfb03e]' : 'w-2 bg-white/70 hover:bg-white'
                     }`}
                     aria-label={`Slide ${i + 1}`}
                   />

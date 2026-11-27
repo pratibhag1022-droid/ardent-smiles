@@ -81,14 +81,16 @@ export default function Contact({ standalone = false }) {
       }`}
     >
       {/* ============================================================ */}
-      {/* BACKGROUND GRAPHIC ASSET (Crisp White top + Luxury Gold Wave) */}
+      {/* BACKGROUND GRAPHIC ASSET (Dental Blue Smile Background)       */}
       {/* ============================================================ */}
       <div className="absolute inset-0 z-0 pointer-events-none select-none">
         <img
-          src="/images/gold-wave-bg.jpg"
-          alt="Ardent Smiles Luxury Gold Wave Background"
-          className="w-full h-full object-cover object-bottom pointer-events-none select-none"
+          src="/images/about-contact-dental-bg.jpg"
+          alt="Dental Clinic Care Background"
+          className="w-full h-full object-cover object-center pointer-events-none select-none"
         />
+        {/* Subtle responsive darkening overlay for high contrast & readability of top header */}
+        <div className="absolute inset-0 bg-[#072552]/35 sm:bg-[#072552]/25 pointer-events-none" />
       </div>
 
       <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6">
@@ -96,14 +98,14 @@ export default function Contact({ standalone = false }) {
         {/* ============================================================ */}
         {/* 1. SLIM TOP UTILITY HEADER (No tall banner)                  */}
         {/* ============================================================ */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-slate-200/80">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-white/20">
           {/* Left: Eyebrow + Heading */}
           <div>
-            <span className="block text-[11px] font-extrabold uppercase tracking-widest text-[#073B78] mb-0.5">
+            <span className="block text-[11px] font-extrabold uppercase tracking-widest text-[#F5C542] mb-0.5 drop-shadow-xs">
               SECTOR 6, NERUL • OPEN 7 DAYS
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#073B78] tracking-tight leading-tight">
-              Book Your <span className="text-[#d89e1b]">Visit</span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight drop-shadow-sm">
+              Book Your <span className="text-[#F5C542]">Visit</span>
             </h2>
           </div>
 
