@@ -13,7 +13,7 @@ const serviceIndicators = [
         <path d="M7 2h10c.5 0 1 .5 1 1v2c0 2-2 3-6 3s-6-1-6-3V3c0-.5.5-1 1-1z" />
       </svg>
     ),
-    top: '12%',
+    top: '18%',
     right: '-10%',
     delay: 0,
   },
@@ -25,7 +25,7 @@ const serviceIndicators = [
         <path d="M12 6v9" />
       </svg>
     ),
-    top: '32%',
+    top: '38%',
     right: '-16%',
     delay: 0.5,
   },
@@ -38,7 +38,7 @@ const serviceIndicators = [
         <path d="M9 12h6M3 12H1M23 12h-2" />
       </svg>
     ),
-    top: '52%',
+    top: '58%',
     right: '-16%',
     delay: 1.0,
   },
@@ -50,7 +50,7 @@ const serviceIndicators = [
         <path d="M6 10v2M10 11v2M14 11v2M18 10v2" />
       </svg>
     ),
-    top: '72%',
+    top: '78%',
     right: '-10%',
     delay: 1.5,
   },
@@ -147,16 +147,16 @@ export default function Hero() {
             </motion.div>
 
             {/* 5. Mobile & Tablet Standalone 3D Tooth Visual (Stacks cleanly below CTA) */}
-            <div className="w-full lg:hidden py-4 flex flex-col items-center">
+            <div className="w-full lg:hidden py-3 flex flex-col items-center">
               <motion.div
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-                className="relative w-full max-w-[340px] sm:max-w-[400px] flex items-center justify-center"
+                className="relative w-full max-w-[280px] sm:max-w-[320px] flex items-center justify-center"
               >
                 <img
                   src="/images/hero-tooth-3d-mobile.png"
                   alt="Ardent Smiles 3D Architectural Cutaway Tooth Clinic"
-                  className="w-full h-auto object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]"
+                  className="w-full h-auto max-h-[290px] sm:max-h-[330px] object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]"
                 />
               </motion.div>
 
@@ -224,14 +224,14 @@ export default function Hero() {
           {/* ========================================================== */}
           {/* RIGHT COLUMN: 3D Tooth Structure & Floating Service Labels  */}
           {/* ========================================================== */}
-          <div className="hidden lg:flex lg:col-span-5 xl:col-span-6 relative items-center justify-end min-h-[480px]">
+          <div className="hidden lg:flex lg:col-span-5 xl:col-span-6 relative items-center justify-end min-h-[500px] pt-8">
             {/* The 3D tooth building, platform, ribbons, and floor rings are grounded in the scene.
                 Here we add the 4 interactive floating service labels along the curved arc line! */}
-            <div className="relative w-full h-[480px] max-w-[500px]">
+            <div className="relative w-full h-[500px] max-w-[500px]">
               {/* Thin Connecting Curved Line */}
-              <svg className="absolute inset-0 w-full h-full pointer-events-none select-none" viewBox="0 0 450 480" fill="none">
+              <svg className="absolute inset-0 w-full h-full pointer-events-none select-none" viewBox="0 0 450 500" fill="none">
                 <path
-                  d="M 330 65 C 410 145, 410 330, 330 410"
+                  d="M 330 90 C 410 170, 410 370, 330 440"
                   stroke="rgba(245, 166, 35, 0.45)"
                   strokeWidth="2"
                   strokeDasharray="4 4"
