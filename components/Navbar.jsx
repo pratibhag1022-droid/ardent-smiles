@@ -22,6 +22,7 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'Home', href: '/#hero', isActive: true },
+    { name: 'About', href: '/#about' },
     { name: 'Dentist', href: '/#dentist' },
     { name: 'Gallery', href: '/#gallery' },
     { name: 'Testimonials', href: '/#testimonials' },
@@ -55,7 +56,7 @@ export default function Navbar() {
           </Link>
 
           {/* Center: Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-7 xl:space-x-9">
+          <nav className="hidden lg:flex items-center space-x-5 xl:space-x-8">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
