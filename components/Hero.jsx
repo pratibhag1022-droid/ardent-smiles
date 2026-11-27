@@ -61,18 +61,12 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative w-full min-h-[85vh] lg:min-h-[88vh] pt-20 pb-8 sm:pt-22 sm:pb-10 lg:pt-24 lg:pb-12 flex items-center overflow-x-hidden overflow-y-hidden bg-[#073B78]"
+      className="relative w-full min-h-[85vh] lg:min-h-[88vh] pt-20 pb-8 sm:pt-22 sm:pb-10 lg:pt-24 lg:pb-12 flex items-center overflow-x-hidden overflow-y-hidden bg-[#0D2B3D]"
     >
       {/* ============================================================ */}
-      {/* CRISP CSS GRADIENT BACKGROUND (No stretched images, zero blur) */}
+      {/* SOLID DARK BLUE-GREEN BACKGROUND (#0D2B3D)                    */}
       {/* ============================================================ */}
-      <div className="absolute inset-0 z-0 pointer-events-none select-none bg-[radial-gradient(ellipse_at_70%_50%,#0A4FA3_0%,#083E82_45%,#073B78_75%,#041B3B_100%)]">
-        {/* Clean radial glow placed directly behind the 3D tooth, scaled proportionally */}
-        <div className="absolute top-1/2 right-[5%] lg:right-[8%] -translate-y-1/2 w-[700px] lg:w-[850px] xl:w-[950px] h-[700px] lg:h-[850px] xl:h-[950px] rounded-full bg-[radial-gradient(circle,rgba(30,115,232,0.25)_0%,rgba(10,79,163,0.12)_45%,transparent_70%)] pointer-events-none" />
-        
-        {/* Subtle high-definition geometric grid lines (zero blur, clean 1px stroke) */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:48px_48px] pointer-events-none opacity-40" />
-      </div>
+      <div className="absolute inset-0 z-0 pointer-events-none select-none bg-[#0D2B3D]" />
 
       {/* Main Container - Compact vertical padding to eliminate empty space */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 py-1 sm:py-2">
