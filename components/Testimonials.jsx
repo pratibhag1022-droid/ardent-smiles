@@ -5,6 +5,8 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import ScrollReveal from '@/components/motion/ScrollReveal';
+import WordReveal from '@/components/motion/WordReveal';
+import SentenceReveal from '@/components/motion/SentenceReveal';
 
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -167,36 +169,28 @@ export default function Testimonials() {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal delay={180} direction="up" distance={16}>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight">
-              <span>Real Smiles, </span>
-              <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#dfb03e] via-[#f5cb5b] to-[#c99723]">
-                Real Experiences
-                {/* Subtle Curved Accent Line */}
-                <svg
-                  className="absolute -bottom-1 left-0 w-full h-1.5 text-[#dfb03e]"
-                  viewBox="0 0 160 10"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M 2 3 Q 80 9 158 3"
-                    stroke="#dfb03e"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
-            </h2>
-          </ScrollReveal>
+          <div className="mb-2">
+            <WordReveal
+              text="Real Smiles, Real Experiences"
+              as="h2"
+              className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight"
+              delay={0.1}
+              staggerDelay={0.08}
+              duration={0.65}
+              yOffset={24}
+              blur={true}
+              highlightWords={{
+                'Real': 'text-[#dfb03e]',
+                'Experiences': 'text-[#dfb03e]',
+              }}
+            />
+          </div>
 
-          <ScrollReveal delay={250} direction="up" distance={14}>
+          <SentenceReveal delay={0.25} duration={0.6} yOffset={16}>
             <p className="mt-1.5 text-slate-300 text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
               Discover what our patients say about their experience at Ardent Smiles.
             </p>
-          </ScrollReveal>
+          </SentenceReveal>
         </div>
 
         {/* ========================================================== */}

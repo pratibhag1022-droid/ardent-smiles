@@ -3,6 +3,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X, Maximize2, Sparkles } from 'lucide-react';
+import WordReveal from '@/components/motion/WordReveal';
+import SentenceReveal from '@/components/motion/SentenceReveal';
 
 const images = [
   '/img/Gallery/15.webp',
@@ -108,18 +110,30 @@ export default function Gallery({ customHeading }) {
                 <span>Smile Transformations</span>
               </div>
 
-              {/* Main Headline */}
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white mb-2">
-                Smile Transformations at{' '}
-                <span className="text-[#F5C542]">
-                  Ardent Smiles
-                </span>
-              </h2>
+              {/* Main Headline with Word-by-Word Reveal */}
+              <div className="mb-2">
+                <WordReveal
+                  text="Smile Transformations at Ardent Smiles"
+                  as="h2"
+                  className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white"
+                  delay={0.1}
+                  staggerDelay={0.08}
+                  duration={0.65}
+                  yOffset={24}
+                  blur={true}
+                  highlightWords={{
+                    'Ardent': 'text-[#F5C542]',
+                    'Smiles': 'text-[#F5C542]',
+                  }}
+                />
+              </div>
 
-              {/* Subheadline */}
-              <p className="text-xs sm:text-sm md:text-base text-slate-300 max-w-xl mx-auto font-normal">
-                Stories that inspire confidence in your next dental visit.
-              </p>
+              {/* Subheadline with Sentence Reveal */}
+              <SentenceReveal delay={0.25} duration={0.6} yOffset={16}>
+                <p className="text-xs sm:text-sm md:text-base text-slate-300 max-w-xl mx-auto font-normal">
+                  Stories that inspire confidence in your next dental visit.
+                </p>
+              </SentenceReveal>
             </>
           )}
         </div>

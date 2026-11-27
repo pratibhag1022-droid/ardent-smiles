@@ -20,6 +20,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import WordReveal from '@/components/motion/WordReveal';
 
 const treatments = [
   'General Consultation',
@@ -132,9 +133,19 @@ export default function Contact({ standalone = false }) {
             <span className="block text-[11px] font-extrabold uppercase tracking-widest text-[#F5C542] mb-0.5 drop-shadow-xs">
               SECTOR 6, NERUL • OPEN 7 DAYS
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight drop-shadow-sm">
-              Book Your <span className="text-[#F5C542]">Visit</span>
-            </h2>
+            <WordReveal
+              text="Book Your Visit"
+              as="h2"
+              className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight drop-shadow-sm"
+              delay={0.1}
+              staggerDelay={0.08}
+              duration={0.65}
+              yOffset={20}
+              blur={true}
+              highlightWords={{
+                'Visit': 'text-[#F5C542]',
+              }}
+            />
           </div>
 
           {/* Right: Quick Action Pill Group */}

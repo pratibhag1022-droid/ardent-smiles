@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { ArrowRight, Award, ShieldCheck, Users, Sparkles } from 'lucide-react';
 import WordReveal from '@/components/motion/WordReveal';
+import SentenceReveal from '@/components/motion/SentenceReveal';
+import CharacterReveal from '@/components/motion/CharacterReveal';
 import ScrollReveal from '@/components/motion/ScrollReveal';
 
 export default function Dentist() {
@@ -67,36 +69,48 @@ export default function Dentist() {
               text="Dr. Vivek Jaiswar"
               as="h2"
               className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-2 font-serif"
-              delay={150}
-              staggerDelay={60}
+              delay={0.15}
+              staggerDelay={0.09}
+              duration={0.65}
+              yOffset={25}
+              blur={true}
             />
 
-            {/* Qualifications in Warm Gold */}
-            <ScrollReveal delay={200} direction="up" distance={16}>
-              <p className="text-lg sm:text-xl font-bold text-[#FACC15] mb-6">
-                BDS, MDS (Oral &amp; Maxillofacial Surgeon)
-              </p>
-            </ScrollReveal>
-
-            {/* Short Description in White */}
-            <div className="space-y-4 text-white/90 text-base leading-relaxed mb-8">
-              <ScrollReveal delay={250} direction="up" distance={20}>
-                <p>
-                  Dr. Vivek Jaiswar is an accomplished Oral &amp; Maxillofacial Surgeon with over 5 years
-                  of specialized clinical experience in advanced restorative, surgical, and cosmetic
-                  dental procedures at Ardent Smiles.
-                </p>
-              </ScrollReveal>
-
-              <ScrollReveal delay={300} direction="up" distance={20}>
-                <p>
-                  Having earned his Master of Dental Surgery (MDS) in Oral &amp; Maxillofacial Surgery,
-                  Dr. Jaiswar combines high surgical precision with an artist&apos;s touch. He specializes
-                  in immediate dental implants, complicated wisdom tooth surgeries, full mouth
-                  reconstructions, and gentle, stress-free root canal therapies.
-                </p>
-              </ScrollReveal>
+            {/* Qualifications in Warm Gold with Character Reveal */}
+            <div className="mb-6">
+              <CharacterReveal
+                text="BDS, MDS (Oral & Maxillofacial Surgeon)"
+                as="p"
+                className="text-lg sm:text-xl font-bold text-[#FACC15]"
+                delay={0.25}
+                staggerDelay={0.03}
+                duration={0.5}
+                yOffset={16}
+                blur={true}
+              />
             </div>
+
+            {/* Short Description with Sentence-by-Sentence Reveal */}
+            <SentenceReveal
+              delay={0.3}
+              staggerDelay={0.16}
+              duration={0.65}
+              yOffset={22}
+              className="space-y-4 text-white/90 text-base leading-relaxed mb-8"
+            >
+              <p>
+                Dr. Vivek Jaiswar is an accomplished Oral &amp; Maxillofacial Surgeon with over 5 years
+                of specialized clinical experience in advanced restorative, surgical, and cosmetic
+                dental procedures at Ardent Smiles.
+              </p>
+
+              <p>
+                Having earned his Master of Dental Surgery (MDS) in Oral &amp; Maxillofacial Surgery,
+                Dr. Jaiswar combines high surgical precision with an artist&apos;s touch. He specializes
+                in immediate dental implants, complicated wisdom tooth surgeries, full mouth
+                reconstructions, and gentle, stress-free root canal therapies.
+              </p>
+            </SentenceReveal>
 
             {/* Relevant Credentials / Badges in White on Glass */}
             <ScrollReveal delay={350} direction="up" distance={20} className="w-full">

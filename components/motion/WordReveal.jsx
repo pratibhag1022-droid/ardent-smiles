@@ -1,128 +1,136 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 
 /**
- * WordReveal - High-performance word-by-word reveal with overflow-hidden masks.
- * Staggers each word using GPU-composited translateY and opacity with cubic-bezier easing.
- * Triggered once on viewport entry (or immediately on load).
+ * WordReveal - High-end typography animation using Framer Motion.
+ * Splits text or lines into individual words and animates them with
+ * staggered translateY (25px to 0), opacity (0 to 1), and blur-to-focus
+ * using cubic-bezier(0.22, 1, 0.36, 1) ease-out transitions.
  */
 export default function WordReveal({
   text,
   lines,
+  children,
   as: Component = 'h2',
   className = '',
   delay = 0,
-  staggerDelay = 50,
-  trigger = 'scroll',
+  staggerDelay = 0.09,
+  duration = 0.65,
+  yOffset = 25,
+  blur = true,
   highlightWords = {},
+  once = true,
+  trigger = 'scroll', // 'scroll' (whileInView) | 'immediate' (animate on mount)
 }) {
-  const ref = useRef(null);
-  const [isVisible, setIsVisible] = useState(trigger === 'immediate');
+  const shouldReduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    if (trigger === 'immediate') {
-      setIsVisible(true);
-      return;
-    }
-
-    const element = ref.current;
-    if (!element) return;
-
-    // Check prefers-reduced-motion
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setIsVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-            observer.unobserve(entry.target);
-          }
-        });
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: shouldReduceMotion ? 0 : staggerDelay,
+        delayChildren: delay,
       },
-      {
-        threshold: 0.15,
-        rootMargin: '0px 0px -40px 0px',
-      }
-    );
+    },
+  };
 
-    observer.observe(element);
+  const wordVariants = {
+    hidden: shouldReduceMotion
+      ? { opacity: 0 }
+      : {
+          opacity: 0,
+          y: yOffset,
+          filter: blur ? 'blur(4px)' : 'blur(0px)',
+        },
+    visible: {
+      opacity: 1,
+      y: 0,
+      filter: 'blur(0px)',
+      transition: {
+        duration: shouldReduceMotion ? 0.2 : duration,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    },
+  };
 
-    return () => {
-      observer.disconnect();
-    };
-  }, [trigger]);
+  // Animate either immediately or on scroll into view
+  const motionProps =
+    trigger === 'immediate'
+      ? {
+          initial: 'hidden',
+          animate: 'visible',
+        }
+      : {
+          initial: 'hidden',
+          whileInView: 'visible',
+          viewport: { once, amount: 0.15, margin: '-30px' },
+        };
 
-  // If multi-line structure is provided
+  // Convert custom component or standard tag into motion component
+  const MotionComponent = motion[Component] || motion.div;
+
+  // Case A: Multi-line array provided
   if (lines && Array.isArray(lines)) {
-    let globalIndex = 0;
     return (
-      <Component ref={ref} className={className}>
+      <MotionComponent
+        variants={containerVariants}
+        {...motionProps}
+        className={className}
+      >
         {lines.map((line, lineIdx) => {
           const words = Array.isArray(line) ? line : line.split(' ');
           return (
-            <span key={lineIdx} className="block">
+            <span key={lineIdx} className="block overflow-hidden">
               {words.map((word, wordIdx) => {
-                const currentIndex = globalIndex++;
-                const customColor = highlightWords[word] || '';
+                const customStyle = highlightWords[word] || '';
                 return (
                   <span
                     key={`${lineIdx}-${wordIdx}`}
                     className="inline-block overflow-hidden align-top mr-[0.26em] last:mr-0"
                   >
-                    <span
-                      className={`inline-block transform-gpu transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[transform,opacity] ${customColor} ${
-                        isVisible
-                          ? 'translate-y-0 opacity-100'
-                          : 'translate-y-[115%] opacity-0'
-                      }`}
-                      style={{
-                        transitionDelay: `${delay + currentIndex * staggerDelay}ms`,
-                      }}
+                    <motion.span
+                      variants={wordVariants}
+                      className={`inline-block transform-gpu will-change-[transform,opacity,filter] ${customStyle}`}
                     >
                       {word}
-                    </span>
+                    </motion.span>
                   </span>
                 );
               })}
             </span>
           );
         })}
-      </Component>
+      </MotionComponent>
     );
   }
 
-  // Single string text
-  const words = (text || '').split(' ');
+  // Case B: Single text string or string children
+  const rawText = text || (typeof children === 'string' ? children : '');
+  const words = rawText.split(' ').filter(Boolean);
 
   return (
-    <Component ref={ref} className={className}>
-      {words.map((word, i) => {
-        const customColor = highlightWords[word] || '';
+    <MotionComponent
+      variants={containerVariants}
+      {...motionProps}
+      className={className}
+    >
+      {words.map((word, idx) => {
+        const customStyle = highlightWords[word] || '';
         return (
           <span
-            key={i}
+            key={idx}
             className="inline-block overflow-hidden align-top mr-[0.26em] last:mr-0"
           >
-            <span
-              className={`inline-block transform-gpu transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[transform,opacity] ${customColor} ${
-                isVisible
-                  ? 'translate-y-0 opacity-100'
-                  : 'translate-y-[115%] opacity-0'
-              }`}
-              style={{
-                transitionDelay: `${delay + i * staggerDelay}ms`,
-              }}
+            <motion.span
+              variants={wordVariants}
+              className={`inline-block transform-gpu will-change-[transform,opacity,filter] ${customStyle}`}
             >
               {word}
-            </span>
+            </motion.span>
           </span>
         );
       })}
-    </Component>
+    </MotionComponent>
   );
 }

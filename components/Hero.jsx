@@ -4,6 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { MapPin, UserCheck, Star, ShieldCheck } from 'lucide-react';
+import WordReveal from '@/components/motion/WordReveal';
+import SentenceReveal from '@/components/motion/SentenceReveal';
 
 export default function Hero() {
   return (
@@ -141,49 +143,55 @@ export default function Hero() {
               <span>9 AM – 9 PM</span>
             </motion.div>
 
-            {/* 2. Main Heading in Elegant Serif Display Typography */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="space-y-2"
-            >
-              <h1 className="font-serif font-bold text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] text-white leading-[1.14] tracking-tight">
-                <span className="block drop-shadow-md">
-                  Crafting Smiles
-                </span>
-                <span className="block drop-shadow-md">
-                  with{' '}
-                  <span className="text-[#F5B900] drop-shadow-[0_2px_12px_rgba(245,185,0,0.35)]">
-                    Precision
-                  </span>{' '}
-                  &amp;
-                </span>
-                <span className="block drop-shadow-md">
-                  Artistry
-                </span>
-              </h1>
+            {/* 2. Main Heading in Word-by-Word Elegant Serif Typography */}
+            <div className="space-y-2">
+              <WordReveal
+                lines={[
+                  'Crafting Smiles',
+                  'with Precision &',
+                  'Artistry',
+                ]}
+                as="h1"
+                className="font-serif font-bold text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] text-white leading-[1.14] tracking-tight"
+                delay={0.06}
+                staggerDelay={0.09}
+                duration={0.65}
+                yOffset={25}
+                blur={true}
+                trigger="immediate"
+                highlightWords={{
+                  Precision: 'text-[#F5B900] drop-shadow-[0_2px_12px_rgba(245,185,0,0.35)]',
+                }}
+              />
 
               {/* Elegant Golden Sparkle Stars ✨ Below the Heading */}
-              <div className="flex items-center gap-1.5 pt-1 text-[#F5B900] select-none">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, delay: 0.45 }}
+                className="flex items-center gap-1.5 pt-1 text-[#F5B900] select-none"
+              >
                 <svg className="w-5 h-5 sm:w-6 sm:h-6 fill-[#F5B900] text-[#F5B900] drop-shadow-[0_0_8px_rgba(245,185,0,0.6)]" viewBox="0 0 24 24">
                   <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
                 </svg>
                 <svg className="w-3.5 h-3.5 fill-[#F5B900] text-[#F5B900] -mt-2 -ml-1 drop-shadow-[0_0_6px_rgba(245,185,0,0.5)]" viewBox="0 0 24 24">
                   <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
                 </svg>
-              </div>
-            </motion.div>
+              </motion.div>
+            </div>
 
-            {/* 3. Supporting Description */}
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
+            {/* 3. Supporting Description with Sequential Reveal */}
+            <SentenceReveal
+              delay={0.35}
+              duration={0.65}
+              yOffset={20}
+              trigger="immediate"
               className="text-slate-200 text-sm sm:text-base lg:text-[16px] max-w-lg font-normal leading-relaxed drop-shadow-sm"
             >
-              Accessible, expert care for a healthier, brighter smile — because you deserve the best.
-            </motion.p>
+              <p>
+                Accessible, expert care for a healthier, brighter smile — because you deserve the best.
+              </p>
+            </SentenceReveal>
 
             {/* 4. CTA Button: Talk to a Dentist → */}
             <motion.div

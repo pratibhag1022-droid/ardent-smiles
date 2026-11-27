@@ -4,6 +4,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Phone, Calendar, Sparkles, MessageCircleQuestion } from 'lucide-react';
+import WordReveal from '@/components/motion/WordReveal';
+import SentenceReveal from '@/components/motion/SentenceReveal';
 
 const faqs = [
   {
@@ -64,22 +66,30 @@ export default function FAQs() {
                 <span>PATIENT SUPPORT</span>
               </div>
 
-              {/* Clean Left-Aligned Editorial Serif Heading */}
-              <h2 className="font-serif text-2xl sm:text-3xl lg:text-[34px] font-bold text-white leading-tight tracking-tight">
-                Got Questions?{' '}
-                <span className="block text-white">
-                  We&apos;ve Got{' '}
-                  <span className="text-[#F5C542] relative inline-block">
-                    Answers!
-                    <span className="absolute bottom-0.5 left-0 w-full h-[2px] bg-[#F5C542]/40 rounded-full" />
-                  </span>
-                </span>
-              </h2>
+              {/* Clean Left-Aligned Editorial Serif Heading with Word-by-Word Reveal */}
+              <WordReveal
+                lines={[
+                  'Got Questions?',
+                  "We've Got Answers!",
+                ]}
+                as="h2"
+                className="font-serif text-2xl sm:text-3xl lg:text-[34px] font-bold text-white leading-tight tracking-tight"
+                delay={0.1}
+                staggerDelay={0.08}
+                duration={0.65}
+                yOffset={22}
+                blur={true}
+                highlightWords={{
+                  'Answers!': 'text-[#F5C542]',
+                }}
+              />
 
-              {/* Subtext */}
-              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-sm">
-                Your concerns, answered with clarity and clinical care.
-              </p>
+              {/* Subtext with Sentence Reveal */}
+              <SentenceReveal delay={0.25} duration={0.6} yOffset={16}>
+                <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-sm">
+                  Your concerns, answered with clarity and clinical care.
+                </p>
+              </SentenceReveal>
             </div>
 
             {/* Compact Frosted-Glass "Still have questions?" Card */}

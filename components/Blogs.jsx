@@ -4,6 +4,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Calendar, Clock, ArrowRight, Sparkles, CheckCircle2, Stethoscope } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import WordReveal from '@/components/motion/WordReveal';
+import SentenceReveal from '@/components/motion/SentenceReveal';
 
 const blogsData = [
   {
@@ -83,19 +85,30 @@ export default function Blogs() {
             <span>CLINICAL INSIGHTS &amp; ADVICE</span>
           </div>
 
-          {/* Main Heading */}
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
-            Clinical Data &amp;{' '}
-            <span className="relative inline-block text-white">
-              Dental Advice
-              <span className="absolute bottom-0.5 left-0 w-full h-[2.5px] bg-[#F5C542] rounded-full" />
-            </span>
-          </h2>
+          {/* Main Heading with Word-by-Word Reveal */}
+          <div className="mb-1">
+            <WordReveal
+              text="Clinical Data & Dental Advice"
+              as="h2"
+              className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight"
+              delay={0.1}
+              staggerDelay={0.08}
+              duration={0.65}
+              yOffset={24}
+              blur={true}
+              highlightWords={{
+                'Dental': 'text-[#F5C542]',
+                'Advice': 'text-[#F5C542]',
+              }}
+            />
+          </div>
 
-          {/* Subtext */}
-          <p className="mt-2 text-slate-300 text-xs sm:text-sm leading-relaxed max-w-lg mx-auto">
-            Trusted, evidence-based guides and recovery protocols curated by dental specialists.
-          </p>
+          {/* Subtext with Sentence Reveal */}
+          <SentenceReveal delay={0.25} duration={0.6} yOffset={16}>
+            <p className="mt-1.5 text-slate-300 text-xs sm:text-sm leading-relaxed max-w-lg mx-auto">
+              Trusted, evidence-based guides and recovery protocols curated by dental specialists.
+            </p>
+          </SentenceReveal>
         </div>
 
         {/* Category Filter Pills with Tight Margin */}
