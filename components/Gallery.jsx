@@ -92,18 +92,15 @@ export default function Gallery({ customHeading }) {
   return (
     <section
       id="gallery"
-      className="scroll-mt-24 relative py-12 lg:py-16 bg-[#071D3D] text-white overflow-hidden flex flex-col justify-center"
+      className="scroll-mt-24 relative py-12 lg:py-16 bg-white text-slate-800 overflow-hidden flex flex-col justify-center"
     >
-      {/* Background Graphic Asset with deep royal blue overlays */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
+      {/* Light Dental Wave & Tooth Silhouette Background */}
+      <div className="absolute inset-0 z-0 pointer-events-none select-none">
         <img
           src="/images/gallery-bg.jpg"
-          alt="Geometric Background"
-          className="w-full h-full object-cover object-center pointer-events-none select-none opacity-40"
+          alt="Ardent Smiles Smile Transformations Background"
+          className="w-full h-full object-cover object-center pointer-events-none select-none"
         />
-        {/* Balanced gradient overlay for rich contrast & depth */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#071D3D]/95 via-[#071D3D]/80 to-[#071D3D]/95 pointer-events-none" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-gradient-to-tr from-[#0B2A56]/60 via-[#F5C542]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
@@ -112,21 +109,21 @@ export default function Gallery({ customHeading }) {
           {customHeading || (
             <>
               {/* Subtle Eyebrow Tag */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-[#F5C542]/30 text-[#F5C542] text-xs font-semibold tracking-wider uppercase mb-3 shadow-sm">
-                <Sparkles className="w-3.5 h-3.5 text-[#F5C542]" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#073B78]/10 border border-[#073B78]/20 text-[#073B78] text-xs font-bold tracking-wider uppercase mb-3 shadow-xs">
+                <Sparkles className="w-3.5 h-3.5 text-[#dfb03e]" />
                 <span>Smile Transformations</span>
               </div>
 
               {/* Main Headline */}
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white mb-2">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#073B78] mb-2">
                 Smile Transformations at{' '}
-                <span className="bg-gradient-to-r from-[#F5C542] via-[#FFD700] to-[#E5A823] bg-clip-text text-transparent">
+                <span className="text-[#dfb03e]">
                   Ardent Smiles
                 </span>
               </h2>
 
               {/* Subheadline */}
-              <p className="text-xs sm:text-sm md:text-base text-slate-300 max-w-xl mx-auto font-normal">
+              <p className="text-xs sm:text-sm md:text-base text-slate-600 max-w-xl mx-auto font-normal">
                 Stories that inspire confidence in your next dental visit.
               </p>
             </>
@@ -138,7 +135,7 @@ export default function Gallery({ customHeading }) {
           {/* Circular Previous Button */}
           <button
             onClick={prevSlide}
-            className="absolute left-1 sm:left-4 lg:left-8 z-40 p-3 sm:p-3.5 rounded-full bg-[#0B2A56]/85 hover:bg-[#F5C542] text-white hover:text-[#071D3D] border border-white/15 hover:border-[#F5C542] shadow-[0_8px_20px_rgba(0,0,0,0.4)] backdrop-blur-md transition-all duration-200 transform hover:scale-110 active:scale-95 cursor-pointer focus:outline-none"
+            className="absolute left-1 sm:left-4 lg:left-8 z-40 p-3 sm:p-3.5 rounded-full bg-[#073B78]/90 hover:bg-[#F5C542] text-white hover:text-[#071D3D] border border-white/20 hover:border-[#F5C542] shadow-[0_8px_20px_rgba(7,59,120,0.25)] backdrop-blur-md transition-all duration-200 transform hover:scale-110 active:scale-95 cursor-pointer focus:outline-none"
             aria-label="Previous transformation"
           >
             <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -197,8 +194,8 @@ export default function Gallery({ customHeading }) {
                   layout
                   className={`absolute rounded-3xl overflow-hidden cursor-pointer select-none ${
                     isCenter
-                      ? 'ring-4 ring-[#F5C542]/50 shadow-[0_20px_50px_rgba(7,29,61,0.8),0_0_35px_rgba(245,197,66,0.25)]'
-                      : 'border border-white/10 shadow-lg'
+                      ? 'ring-4 ring-[#F5C542] shadow-[0_20px_50px_rgba(7,59,120,0.25),0_0_35px_rgba(245,197,66,0.25)]'
+                      : 'border border-slate-200/90 shadow-md'
                   }`}
                   style={{
                     width: `${cardWidth}px`,
@@ -269,7 +266,7 @@ export default function Gallery({ customHeading }) {
           {/* Circular Next Button */}
           <button
             onClick={nextSlide}
-            className="absolute right-1 sm:right-4 lg:right-8 z-40 p-3 sm:p-3.5 rounded-full bg-[#0B2A56]/85 hover:bg-[#F5C542] text-white hover:text-[#071D3D] border border-white/15 hover:border-[#F5C542] shadow-[0_8px_20px_rgba(0,0,0,0.4)] backdrop-blur-md transition-all duration-200 transform hover:scale-110 active:scale-95 cursor-pointer focus:outline-none"
+            className="absolute right-1 sm:right-4 lg:right-8 z-40 p-3 sm:p-3.5 rounded-full bg-[#073B78]/90 hover:bg-[#F5C542] text-white hover:text-[#071D3D] border border-white/20 hover:border-[#F5C542] shadow-[0_8px_20px_rgba(7,59,120,0.25)] backdrop-blur-md transition-all duration-200 transform hover:scale-110 active:scale-95 cursor-pointer focus:outline-none"
             aria-label="Next transformation"
           >
             <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -289,7 +286,7 @@ export default function Gallery({ customHeading }) {
               >
                 <div
                   className={`h-2 rounded-full transition-all duration-300 ${
-                    isActive ? 'w-7 sm:w-8' : 'w-2 bg-white/25 group-hover:bg-white/45'
+                    isActive ? 'w-7 sm:w-8' : 'w-2 bg-slate-300 group-hover:bg-slate-400'
                   }`}
                 >
                   {isActive && (
@@ -307,7 +304,7 @@ export default function Gallery({ customHeading }) {
 
         {/* Counter & Instruction Line */}
         <div className="text-center mt-2.5">
-          <span className="text-xs text-slate-400 font-medium tracking-wide">
+          <span className="text-xs text-slate-500 font-medium tracking-wide">
             Case {currentIndex + 1} of {images.length} • Swipe or click arrows to explore
           </span>
         </div>
