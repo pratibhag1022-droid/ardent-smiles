@@ -32,10 +32,10 @@ export default function About() {
       id="about"
       className="scroll-mt-24 relative py-16 lg:py-20 overflow-hidden bg-[#0d1c3b] text-white flex items-center"
     >
-      {/* Dental Clinic Smile Background */}
+      {/* Dental Blue Wave Background */}
       <div className="absolute inset-0 z-0 pointer-events-none select-none">
         <img
-          src="/images/about-contact-dental-bg.jpg"
+          src="/images/dental-blue-wave-bg.jpg"
           alt="Ardent Smiles Dental Care Background"
           className="w-full h-full object-cover object-center pointer-events-none select-none"
         />

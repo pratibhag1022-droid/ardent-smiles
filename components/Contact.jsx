@@ -81,11 +81,11 @@ export default function Contact({ standalone = false }) {
       }`}
     >
       {/* ============================================================ */}
-      {/* BACKGROUND GRAPHIC ASSET (Dental Blue Smile Background)       */}
+      {/* BACKGROUND GRAPHIC ASSET (Dental Blue Wave Background)        */}
       {/* ============================================================ */}
       <div className="absolute inset-0 z-0 pointer-events-none select-none">
         <img
-          src="/images/about-contact-dental-bg.jpg"
+          src="/images/dental-blue-wave-bg.jpg"
           alt="Dental Clinic Care Background"
           className="w-full h-full object-cover object-center pointer-events-none select-none"
         />
