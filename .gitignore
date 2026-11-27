@@ -32,3 +32,7 @@ Thumbs.db
 
 # archives
 *.zip
+
+# scratch work
+scratch/
+
