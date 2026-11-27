@@ -30,16 +30,10 @@ export default function About() {
   return (
     <section
       id="about"
-      className="scroll-mt-24 relative py-16 lg:py-20 overflow-hidden bg-white text-slate-800 flex items-center"
+      className="scroll-mt-24 relative py-16 lg:py-20 overflow-hidden bg-[#0D2B3D] text-white flex items-center"
     >
-      {/* Light Dental Wave & Tooth Silhouette Background */}
-      <div className="absolute inset-0 z-0 pointer-events-none select-none">
-        <img
-          src="/images/about-light-dental-bg.jpg"
-          alt="Ardent Smiles Modern Dental Care Background"
-          className="w-full h-full object-cover object-center pointer-events-none select-none"
-        />
-      </div>
+      {/* Solid Dark Blue-Green Background (#0D2B3D) */}
+      <div className="absolute inset-0 z-0 pointer-events-none select-none bg-[#0D2B3D]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
         {/* Left Column: Clinic Description */}
@@ -49,7 +43,7 @@ export default function About() {
           <WordReveal
             text="Your Family Dental Clinic in Nerul, Navi Mumbai"
             as="h3"
-            className="text-[#073B78] md:text-3xl text-2xl font-bold uppercase text-center tracking-wide"
+            className="text-white md:text-3xl text-2xl font-bold uppercase text-center tracking-wide drop-shadow-sm"
             delay={100}
             staggerDelay={45}
           />
@@ -57,12 +51,12 @@ export default function About() {
         </div>
 
         {/* Staggered Sentence and Block Scroll Reveals */}
-        <div className="mt-6 space-y-4 text-slate-700 font-normal text-justify text-base leading-relaxed">
+        <div className="mt-6 space-y-4 text-slate-200 font-normal text-justify text-base leading-relaxed">
           <ScrollReveal delay={150} direction="up" distance={20}>
             <p>
               Ardent Smiles is a premier dental clinic in Nerul, Navi Mumbai, dedicated to delivering
               high-quality oral care in a friendly and relaxing environment. Under the leadership of{' '}
-              <strong className="text-[#073B78] font-bold underline decoration-[#dfb03e] decoration-2">
+              <strong className="text-white font-bold underline decoration-[#dfb03e] decoration-2">
                 Dr. Vivek Jaiswar
               </strong>
               , an experienced Oral &amp; Maxillofacial Surgeon, we offer a wide range of dental

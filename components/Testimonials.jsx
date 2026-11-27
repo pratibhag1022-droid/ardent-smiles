@@ -149,11 +149,10 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="scroll-mt-24 relative py-12 lg:py-14 bg-gradient-to-b from-white via-sky-50/25 to-slate-50 text-[#041a33] overflow-hidden flex items-center"
+      className="scroll-mt-24 relative py-12 lg:py-14 bg-[#0D2B3D] text-white overflow-hidden flex items-center"
     >
-      {/* Ambient background glows */}
-      <div className="absolute -top-24 -right-24 w-80 h-80 bg-cyan-100/40 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-amber-100/35 rounded-full blur-3xl pointer-events-none" />
+      {/* Solid Dark Blue-Green Background (#0D2B3D) */}
+      <div className="absolute inset-0 z-0 pointer-events-none select-none bg-[#0D2B3D]" />
 
       {/* Main Standardized Container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
@@ -162,14 +161,14 @@ export default function Testimonials() {
         {/* ========================================================== */}
         <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-6">
           <ScrollReveal delay={100} direction="up" distance={14}>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/60 text-[#041a33] text-[11px] font-bold uppercase tracking-wider mb-2 shadow-xs">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-[11px] font-bold uppercase tracking-wider mb-2 shadow-xs select-none">
               <span className="w-1.5 h-1.5 rounded-full bg-[#dfb03e]" />
               <span>WHAT OUR PATIENTS SAY</span>
             </div>
           </ScrollReveal>
 
           <ScrollReveal delay={180} direction="up" distance={16}>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#041a33] tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight">
               <span>Real Smiles, </span>
               <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#dfb03e] via-[#f5cb5b] to-[#c99723]">
                 Real Experiences
@@ -194,7 +193,7 @@ export default function Testimonials() {
           </ScrollReveal>
 
           <ScrollReveal delay={250} direction="up" distance={14}>
-            <p className="mt-1.5 text-slate-600 text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
+            <p className="mt-1.5 text-slate-300 text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
               Discover what our patients say about their experience at Ardent Smiles.
             </p>
           </ScrollReveal>

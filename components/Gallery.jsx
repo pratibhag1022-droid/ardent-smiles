@@ -92,16 +92,10 @@ export default function Gallery({ customHeading }) {
   return (
     <section
       id="gallery"
-      className="scroll-mt-24 relative py-12 lg:py-16 bg-white text-slate-800 overflow-hidden flex flex-col justify-center"
+      className="scroll-mt-24 relative py-12 lg:py-16 bg-[#0D2B3D] text-white overflow-hidden flex flex-col justify-center"
     >
-      {/* Light Dental Wave & Tooth Silhouette Background */}
-      <div className="absolute inset-0 z-0 pointer-events-none select-none">
-        <img
-          src="/images/gallery-bg.jpg"
-          alt="Ardent Smiles Smile Transformations Background"
-          className="w-full h-full object-cover object-center pointer-events-none select-none"
-        />
-      </div>
+      {/* Solid Dark Blue-Green Background (#0D2B3D) */}
+      <div className="absolute inset-0 z-0 pointer-events-none select-none bg-[#0D2B3D]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
         {/* Editorial Header */}
@@ -109,21 +103,21 @@ export default function Gallery({ customHeading }) {
           {customHeading || (
             <>
               {/* Subtle Eyebrow Tag */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#073B78]/10 border border-[#073B78]/20 text-[#073B78] text-xs font-bold tracking-wider uppercase mb-3 shadow-xs">
-                <Sparkles className="w-3.5 h-3.5 text-[#dfb03e]" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-white text-xs font-bold tracking-wider uppercase mb-3 shadow-xs select-none">
+                <Sparkles className="w-3.5 h-3.5 text-[#F5C542]" />
                 <span>Smile Transformations</span>
               </div>
 
               {/* Main Headline */}
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#073B78] mb-2">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white mb-2">
                 Smile Transformations at{' '}
-                <span className="text-[#dfb03e]">
+                <span className="text-[#F5C542]">
                   Ardent Smiles
                 </span>
               </h2>
 
               {/* Subheadline */}
-              <p className="text-xs sm:text-sm md:text-base text-slate-600 max-w-xl mx-auto font-normal">
+              <p className="text-xs sm:text-sm md:text-base text-slate-300 max-w-xl mx-auto font-normal">
                 Stories that inspire confidence in your next dental visit.
               </p>
             </>
