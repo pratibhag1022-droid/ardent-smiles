@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   MapPin,
   Phone,
@@ -38,6 +39,7 @@ const timeSlots = [
 ];
 
 export default function Contact({ standalone = false }) {
+  const router = useRouter();
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -50,18 +52,52 @@ export default function Contact({ standalone = false }) {
 
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setErrorMessage('');
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Failed to submit appointment request.');
+      }
+
       setSubmitted(true);
-    }, 300);
+
+      // Redirect to the dedicated Thank You page with appointment parameters
+      const params = new URLSearchParams({
+        name: formData.name || '',
+        service: formData.service || '',
+        date: formData.date || '',
+        time: formData.timeSlot || 'Morning',
+        phone: formData.phone || '',
+      });
+      router.push(`/thank-you?${params.toString()}`);
+    } catch (err) {
+      console.error('Contact form submission error:', err);
+      setErrorMessage(
+        err.message || 'Something went wrong while submitting. Please call +91 80975 92505 directly.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setSubmitted(false);
+    setErrorMessage('');
     setFormData({
       name: '',
       phone: '',
@@ -226,8 +262,20 @@ export default function Contact({ standalone = false }) {
                       </div>
                     </div>
 
-                    {/* Row 2: Treatment Dropdown | Preferred Date */}
+                    {/* Row 2: Email (Optional) | Treatment */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                          Email Address <span className="text-slate-400 font-normal">(Optional)</span>
+                        </label>
+                        <input
+                          type="email"
+                          value={formData.email}
+                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                          placeholder="rahul@example.com"
+                          className="w-full px-3 py-2 rounded-lg bg-slate-50/80 border border-[#E2E8F0] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#073B78]/20 focus:border-[#073B78] transition-all text-xs sm:text-sm font-medium"
+                        />
+                      </div>
                       <div>
                         <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
                           Treatment <span className="text-red-500">*</span>
@@ -244,21 +292,23 @@ export default function Contact({ standalone = false }) {
                           ))}
                         </select>
                       </div>
-                      <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
-                          Preferred Date <span className="text-red-500">*</span>
-                        </label>
-                        <input
-                          type="date"
-                          required
-                          value={formData.date}
-                          onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                          className="w-full px-3 py-2 rounded-lg bg-slate-50/80 border border-[#E2E8F0] text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#073B78]/20 focus:border-[#073B78] transition-all text-xs sm:text-sm font-medium cursor-pointer"
-                        />
-                      </div>
                     </div>
 
-                    {/* Row 3 (Full width): Compact Horizontal Time Slot Pills */}
+                    {/* Row 3: Preferred Date */}
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                        Preferred Date <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="date"
+                        required
+                        value={formData.date}
+                        onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                        className="w-full px-3 py-2 rounded-lg bg-slate-50/80 border border-[#E2E8F0] text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#073B78]/20 focus:border-[#073B78] transition-all text-xs sm:text-sm font-medium cursor-pointer"
+                      />
+                    </div>
+
+                    {/* Row 4 (Full width): Compact Horizontal Time Slot Pills */}
                     <div>
                       <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                         Preferred Time Slot <span className="text-red-500">*</span>
@@ -290,7 +340,7 @@ export default function Contact({ standalone = false }) {
                       </div>
                     </div>
 
-                    {/* Row 4 (Full width): Short 2-row textarea */}
+                    {/* Row 5 (Full width): Short 2-row textarea */}
                     <div>
                       <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
                         Notes / Symptoms <span className="text-slate-400 font-normal">(Optional)</span>
@@ -304,6 +354,22 @@ export default function Contact({ standalone = false }) {
                       />
                     </div>
 
+                    {/* Error Alert if any */}
+                    {errorMessage && (
+                      <div className="p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2">
+                        <AlertCircle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
+                        <div className="flex-1">
+                          <span className="font-semibold block">{errorMessage}</span>
+                          <span className="text-[11px] text-red-600">
+                            You can also book instantly by calling{' '}
+                            <a href="tel:+918097592505" className="font-bold underline">
+                              +91 80975 92505
+                            </a>.
+                          </span>
+                        </div>
+                      </div>
+                    )}
+
                     {/* Footer Row: Full-width high-contrast submit button */}
                     <button
                       type="submit"
@@ -313,7 +379,7 @@ export default function Contact({ standalone = false }) {
                       {isSubmitting ? (
                         <>
                           <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                          <span>Processing...</span>
+                          <span>Sending Request...</span>
                         </>
                       ) : (
                         <>
